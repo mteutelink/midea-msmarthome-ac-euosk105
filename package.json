@@ -21,7 +21,9 @@
     "test:capabilities": "npm run build && node --test tests/capabilities.test.cjs",
     "test:states": "npm run build && node --test tests/states.test.cjs",
     "test:protocol": "npm run build && node --test tests/*.test.cjs",
-    "test:all": "npm run test:protocol && jest --runInBand --watchman=false --coverage=false --testPathIgnorePatterns=dist --testMatch=**/src/Security.test.ts"
+    "test:all": "npm run test:protocol && jest --runInBand --watchman=false --coverage=false --testPathIgnorePatterns=dist --testMatch=**/src/Security.test.ts",
+    "format": "npm exec --yes --package=prettier@3.6.2 -- prettier --write \"src/**/*.{ts,js}\" \"tests/**/*.cjs\" \"jest.config.ts\"",
+    "format:check": "npm exec --yes --package=prettier@3.6.2 -- prettier --check \"src/**/*.{ts,js}\" \"tests/**/*.cjs\" \"jest.config.ts\""
   },
   "name": "midea-msmarthome-ac-euosk105",
   "version": "1.1.11-capabilities.0",
