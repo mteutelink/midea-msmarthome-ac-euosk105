@@ -1,6 +1,6 @@
 # AC state read/write audit
 
-This preview extends the library API. It does not add the new controls to the Homey UI.
+Version 1.1.11 extends the library API. The consuming Homey app is responsible for adding controls to its UI.
 Capabilities describe support; the commands below read or change current values.
 No write was performed on a real air conditioner during development.
 
@@ -78,8 +78,8 @@ Reference: https://github.com/mill1000/midea-msmart/blob/master/msmart/device/AC
 
 ## Model profiles and audit
 
-See [SOURCE_AUDIT.md](SOURCE_AUDIT.md) for pinned Python/Homey references, tests and remaining gaps. The default state profile is standard. msmartAuxHeat explicitly selects the conflicting independent-auxiliary-heat bits; it cannot be combined with standard filter reset. Telemetry groups and energy formats are selected explicitly. This preview does not implement BB/model-specific alternate status protocols.
+See [SOURCE_AUDIT.md](SOURCE_AUDIT.md) for pinned Python/Homey references, tests and remaining gaps. The default state profile is standard. msmartAuxHeat explicitly selects the conflicting independent-auxiliary-heat bits; it cannot be combined with standard filter reset. Telemetry groups and energy formats are selected explicitly. The standard C0 API does not automatically select BB/model-specific alternate status protocols; isolated experimental adapters are described below.
 
 ## Experimental alternate protocol API
 
-On feature/model-protocol-profiles: BB query groups 10/11/30, separate A0/A1 notification decoders and model-22013279 7E parser. Experimental BB SET and fresh-air writes require an explicitly confirmed model profile and successful matching readback; filter service reset is a deliberate action with unconfirmed outcome. No Homey driver automatically uses these writes. Synthetic tests only; validate against captures and hardware before release. Unknown model/protocol combinations are not inferred. See frozen midea-local protocol reference in SOURCE_AUDIT.md. Scheduling, PMV writes and other unknown service layouts are still unsupported.
+In version 1.1.11: BB query groups 10/11/30, separate A0/A1 notification decoders and model-22013279 7E parser. Experimental BB SET and fresh-air writes require an explicitly confirmed model profile and successful matching readback; filter service reset is a deliberate action with unconfirmed outcome. No Homey driver automatically uses these writes. Synthetic tests only; validate against captures and hardware before release. Unknown model/protocol combinations are not inferred. See frozen midea-local protocol reference in SOURCE_AUDIT.md. Scheduling, PMV writes and other unknown service layouts are still unsupported.

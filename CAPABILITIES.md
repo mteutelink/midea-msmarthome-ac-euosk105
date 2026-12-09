@@ -1,4 +1,4 @@
-# Capability and state preview
+# Capability and state APIs — 1.1.11
 
 This branch distinguishes supported, unsupported and unknown advertised functions.
 Existing capability getters keep their legacy defaults; use getSupport or
@@ -27,7 +27,7 @@ See [STATE_ACCESS.md](STATE_ACCESS.md) for the full read/write audit, supported
 property APIs and examples. The branch now includes property writes/read-back,
 basic state additions, an all-states snapshot, energy/group-5 telemetry,
 display toggle, Follow Me temperature reports and command serialization.
-The Homey preview does not yet expose the new functions as buttons or Flow cards.
+The library exposes capability and state APIs. Homey controls and Flow cards are implemented separately by the consuming app, subject to hardware capability discovery.
 
 ## Validation
 
@@ -41,7 +41,7 @@ npm run test:states
 packets, actual read-back, sensor decoding, missing values and concurrent requests.
 No real air conditioner was controlled during development. Live model/firmware
 verification is still needed, including energy units and optional command support.
-This is an unpublished prerelease; prepare builds dist for Git dependencies.
+Version 1.1.11 is prepared for Gitflow integration. The prepare script builds dist for Git dependencies; an npm publication is a separate release step.
 
 Primary references:
 - https://github.com/mill1000/midea-msmart/blob/master/msmart/device/AC/command.py

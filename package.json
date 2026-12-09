@@ -26,7 +26,7 @@
     "format:check": "npm exec --yes --package=prettier@3.6.2 -- prettier --check \"src/**/*.{ts,js}\" \"tests/**/*.cjs\" \"jest.config.ts\""
   },
   "name": "midea-msmarthome-ac-euosk105",
-  "version": "1.1.11-capabilities.0",
+  "version": "1.1.11",
   "description": "This package contains a Typescript implementation of the Midea MSmartHome AC API via the osk105 wifi adapter.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
