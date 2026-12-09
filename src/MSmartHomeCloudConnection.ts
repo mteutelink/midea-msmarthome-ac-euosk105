@@ -168,7 +168,7 @@ export class MSmartHomeCloudConnection extends CloudConnection {
 
 			const code = response.code ?? response.errorCode;
 			if (code !== undefined && Number(code) !== 0) {
-				const message = response.msg ?? (response.msg ?? response.message ?? "Unknown error") ?? "Unknown error";
+				const message = response.msg ?? response.message ?? "Unknown error";
 				const error = `MSmartHomeCloudConnection::_getTokenAndKey() - ${code}: ${message}`;
 				_LOGGER.error(error);
 				throw new Error(error);
