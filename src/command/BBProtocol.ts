@@ -7,7 +7,7 @@ export type BBState=Record<string,number|boolean>;
 const modes=[0,3,1,2,4,5];
 const has=(byte:number,mask:number)=> (byte&mask)!==0;
 /** The AA subprotocol body has its own length, CRC and checksum; no serial byte. */
-export function bbRequest(group:number,data=Buffer.alloc(0)):Buffer {
+export function bbRequest(group:number,data:Buffer=Buffer.alloc(0)):Buffer {
   if(![0x10,0x11,0x30,0x20,0xc0,0xab].includes(group)||data.length>230)throw new Error('Invalid BB command');
   return Buffer.concat([Buffer.from([0xaa,8+data.length,0,255,255,group]),data]);
 }
