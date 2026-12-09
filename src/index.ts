@@ -19,3 +19,7 @@ export { PacketStream } from './PacketStream';
 export { StateProtocolProfile } from './DeviceState';
 
 export { OPERATIONAL_MODE, FAN_SPEED, SWING_MODE, SWING_ANGLE } from './DeviceState';
+
+export { ModelProfile, resolveModelProfile, requireBBWrite } from './ModelProfile';
+export * from './command/AlternateState';
+export * from './command/BBProtocol';

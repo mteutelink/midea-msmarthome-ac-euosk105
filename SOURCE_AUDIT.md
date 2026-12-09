@@ -117,3 +117,7 @@ Telemetry groups are opt-in, because support is not universally advertised and a
 - Run `npm run test:all` in the library. Homey integration tests require the preview library path as documented in its tests.
 
 The Homey policy of clearing credentials when the IP changes is intentional and remains unchanged. Work remains on the preview branch; no release has been published.
+
+## Follow-up: model protocol feature branch
+
+Added original TypeScript BB subprotocol framing, 10/11/30 parsing, experimental state/fresh-air/filter service requests, model profile validation, A0/A1 and explicit 22013279 7E decoding. Based on protocol fields documented in the frozen midea-local AC message reference. These are isolated APIs, not a fully integrated BB driver or hardware certification. No physical writes or captured-device replay were performed. Remaining work includes capture-based validation, unsolicited notification dispatch, reliable automatic profile selection, model-specific schedules/PMV/service counters and Homey integration for BB models.

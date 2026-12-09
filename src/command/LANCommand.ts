@@ -48,9 +48,9 @@ export abstract class LANCommand implements Command {
 		0xB6, 0xE8, 0x0A, 0x54, 0xD7, 0x89, 0x6B, 0x35
 	];
 
-	constructor(device: Device, command: Buffer, frameType: FRAME_TYPE = FRAME_TYPE.REQUEST) {
+	constructor(device: Device, command: Buffer, frameType: FRAME_TYPE = FRAME_TYPE.REQUEST, framing: 'standard' | 'subprotocol' = 'standard', protocolVersion = 0) {
 		this._device = device;
-		this._request = this._createRequest(this._createCommand(command, frameType));
+		this._request = this._createRequest(this._createCommand(command, frameType, framing, protocolVersion));
 	}
 
 	private _calculateCRC(data: Buffer): number {
@@ -93,14 +93,15 @@ export abstract class LANCommand implements Command {
 		return messageId;
 	  }
 
-	private _createCommand(data: Buffer, frameType: FRAME_TYPE = FRAME_TYPE.REQUEST): Buffer {
+	private _createCommand(data: Buffer, frameType: FRAME_TYPE = FRAME_TYPE.REQUEST, framing: 'standard' | 'subprotocol' = 'standard', protocolVersion = 0): Buffer {
 		_LOGGER.debug("Command::_createCommand(" + data.toString('hex') + ")");
 		if (data.length > 242) throw new Error('Command exceeds the Midea frame limit');
 		// Create payload with message ID
-		const payload = Buffer.concat([data, Buffer.from([LANCommand._calculcateMessageId()])]);
+		const payload = framing === 'subprotocol' ? data : Buffer.concat([data, Buffer.from([LANCommand._calculcateMessageId()])]);
 
 		// Append CRC to payload
-		const payloadCRC = Buffer.concat([payload, Buffer.from([this._calculateCRC(payload)])]);
+		const crc = Buffer.concat([payload, Buffer.from([this._calculateCRC(payload)])]);
+        const payloadCRC = framing === 'subprotocol' ? Buffer.concat([crc,Buffer.from([(-crc.reduce((sum,byte)=>sum+byte,0))&255])]) : crc;
 
 		// Calculate total length including header, payload, and CRC
 		const length = 10 + payloadCRC.length;
@@ -114,7 +115,7 @@ export abstract class LANCommand implements Command {
 			0x00, 0x00, // Reserved
 			0x00, // Frame ID
 			0x00, // Frame protocol version
-			0x00, // Device protocol version
+			protocolVersion, // Device protocol version
 			frameType // Frame type
 		]);
 
