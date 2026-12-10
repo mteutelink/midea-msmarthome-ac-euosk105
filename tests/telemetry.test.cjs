@@ -70,3 +70,17 @@ test('energy formats are explicit and do not silently infer ambiguous encodings'
   f[14] = 100;
   assert.throws(() => new lib.GetPowerUsageResponse(f, 'mixed'), /mixed/);
 });
+
+test('energy frame selection keeps voltage, outdoor power and realtime power separate', () => {
+  const voltage = frame(1, 25);
+  voltage[18] = 227;
+  const outdoor = frame(7, 25);
+  outdoor.writeUInt16LE(902, 20);
+  const energy = frame(4, 19);
+  energy.writeUIntBE(9500, 26, 3);
+  assert.equal(new lib.GetTelemetryResponse(voltage, 1).values.compressorVoltage, 227);
+  assert.equal(new lib.GetTelemetryResponse(outdoor, 7).values.outdoorUnitPower, 902);
+  const selected = lib.GetPowerUsageResponse.selectFrame([voltage, outdoor, frame(4, 8), energy]);
+  assert.equal(new lib.GetPowerUsageResponse(selected, 'binary100').realTimePower, 950);
+  assert.throws(() => lib.GetPowerUsageResponse.selectFrame([voltage, outdoor]), /not returned/);
+});

@@ -6,6 +6,16 @@ export type EnergyDecodeMode =
   | 'bcdEnergyBinaryPower';
 
 export class GetPowerUsageResponse {
+  /** Select the C1 energy response, not an unrelated diagnostic frame. */
+  public static selectFrame(frames: readonly Buffer[]): Buffer {
+    const frame = frames.find(
+      f => Buffer.isBuffer(f) && f.length >= 31 &&
+        f[10] === 0xc1 && (f[13] & 15) === 4,
+    );
+    if (!frame) throw new Error('Requested energy response not returned');
+    return frame;
+  }
+
   public readonly totalEnergy: number;
   public readonly currentEnergy: number;
   public readonly realTimePower: number;
