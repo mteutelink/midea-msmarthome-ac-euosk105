@@ -3,12 +3,39 @@ import {FRAME_TYPE} from '../MideaConstants';
 import {LANCommand} from './LANCommand';
 
 export type TelemetryGroup = 0 | 1 | 2 | 3 | 5 | 7 | 11;
+export interface TelemetryOptions {
+  /** Explicit opt-in for the Q11 group 5 layout; not validated on every model. */
+  experimentalGroup5?: boolean;
+}
+
+/** CRC-8/MAXIM as used by the appliance LAN command body. */
+function telemetryCrc(body: Buffer): number {
+  let crc = 0;
+  for (const byte of body) {
+    crc ^= byte;
+    for (let bit = 0; bit < 8; bit++)
+      crc = (crc >>> 1) ^ ((crc & 1) ? 0x8c : 0);
+  }
+  return crc;
+}
+
+function validGroup5Frame(frame: Buffer): boolean {
+  const p = frame.subarray(10, -2);
+  return frame.length === 33 &&
+    frame[0] === 0xaa && frame[1] + 1 === frame.length &&
+    frame[2] === 0xac &&
+    p.subarray(0, 4).equals(Buffer.from([0xc1, 0x21, 1, 0x45])) &&
+    telemetryCrc(p) === frame[frame.length - 2] &&
+    (frame.subarray(1).reduce((sum, byte) => sum + byte, 0) & 255) === 0;
+}
+
 /** Optional read-only C1 diagnostics. Availability is model-specific; B5 does not advertise all groups. */
 export class GetTelemetryResponse {
   public readonly values: Record<string, number | boolean | null> = {};
   constructor(
     frame: Buffer,
     public readonly group: TelemetryGroup,
+    options: TelemetryOptions = {},
   ) {
     const lengths: Record<TelemetryGroup, number> = {
       0: 19,
@@ -55,8 +82,20 @@ export class GetTelemetryResponse {
         break;
       case 5:
         v.humidity = p[4] > 0 && p[4] <= 100 ? p[4] : null;
-        v.outdoorFanSpeed = p[8] * 8;
         v.defrost = Boolean(p[10]);
+        if (options.experimentalGroup5) {
+          // A 21-byte payload excludes CRC and outer checksum. The Q11
+          // decoder's 22-byte body includes CRC. Match that layout exactly.
+          if (!validGroup5Frame(frame)) break;
+          v.targetOutdoorFanSpeed = p[8] * 8;
+          v.defrostPhase = p[10] <= 3 ? p[10] : null;
+          v.compressorCurrentRuntime = p[13] * 64;
+          const hours = p.readUInt16LE(14);
+          v.compressorCumulativeHours = hours === 0 || hours === 65535 ? null : hours;
+        } else {
+          // Legacy behavior for models not opted into the Q11 layout.
+          v.outdoorFanSpeed = p[8] * 8;
+        }
         break;
       case 7:
         v.outdoorUnitPower = p.readUInt16LE(10);
@@ -72,6 +111,7 @@ export class GetTelemetryCommand extends LANCommand {
   constructor(
     device: Device,
     private readonly group: TelemetryGroup,
+    private readonly options: TelemetryOptions = {},
   ) {
     if (![0, 1, 2, 3, 5, 7, 11].includes(group))
       throw new Error('Unsupported telemetry group');
@@ -87,6 +127,6 @@ export class GetTelemetryCommand extends LANCommand {
       f => f.length >= 14 && f[10] === 0xc1 && (f[13] & 15) === this.group,
     );
     if (!frame) throw new Error('Requested telemetry group not returned');
-    return new GetTelemetryResponse(frame, this.group);
+    return new GetTelemetryResponse(frame, this.group, this.options);
   }
 }
