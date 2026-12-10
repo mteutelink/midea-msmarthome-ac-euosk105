@@ -37,3 +37,7 @@ Under the hood a user will be logged in into the MSmartHome Cloud and then local
 		console.log(JSON.stringify(state));
 	})
 ```
+
+## Experimental telemetry discovery
+
+With an authenticated device, explicitly call `discoverTelemetry(device, [6])` to probe one C1 group. The default groups are the existing decoded diagnostic groups. Unknown groups 6, 8, 9, 10, 12–15 may be tried individually; their support and semantics are not established. Group 4 can also be requested for raw energy analysis. Results contain timestamp, requested group, status and raw appliance payloads (not credentials or LAN envelopes). `returned` means a matching frame was received, not that any particular sensor is supported. Requests use the existing serialized LAN command path, stop on transport errors and do not retry. No automatic scanning or device setting changes are introduced. A5/A6 notifications are captured only if returned with a query; passive listening between requests is not implemented. Run during a maintenance/test session, not as regular polling. Compare captures with independently observed device state before decoding unknown fields.

@@ -35,3 +35,5 @@ export {
   GetTelemetryResponse,
   TelemetryGroup,
 } from './GetTelemetryCommand';
+
+export * from './TelemetryDiscovery';
