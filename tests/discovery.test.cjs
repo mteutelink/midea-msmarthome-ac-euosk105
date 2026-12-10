@@ -33,3 +33,12 @@ test('reports matching and unrelated responses and stops on transport failure', 
   assert.equal(result[0].frames[1].family, 'a6');
   assert.equal(calls, 3);
 });
+
+test('validation decodes the captured response itself and retains raw bytes', () => {
+  const {describeValidationFrame} = require('../dist');
+  const f = frame([0xc1,0x21,1,0x47,0,0,0,0,0,0,0xfc,0]);
+  const v = describeValidationFrame(f);
+  assert.equal(v.decoded.legacy.outdoorUnitPower,252);
+  assert.equal(v.payloadHex,'c1210147000000000000fc00');
+  assert.equal(describeValidationFrame(frame([0xc1,0x21,1,0x46])).decoded,undefined);
+});
