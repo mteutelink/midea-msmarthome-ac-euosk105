@@ -16,7 +16,8 @@ permissions:
 
 jobs:
   check-format:
-    if: github.event_name != 'push' || github.ref != 'refs/heads/feature/1.1.12' || github.event.head_commit.message != 'style: enforce declaration spacing and format library'
+    if: >-
+      github.event_name != 'push' || github.ref != 'refs/heads/feature/1.1.12' || github.event.head_commit.message != 'style: enforce declaration spacing and format library'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -29,7 +30,8 @@ jobs:
       - run: npm run format:check
 
   format-release:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/feature/1.1.12' && github.event.head_commit.message == 'style: enforce declaration spacing and format library'
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/heads/feature/1.1.12' && github.event.head_commit.message == 'style: enforce declaration spacing and format library'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
