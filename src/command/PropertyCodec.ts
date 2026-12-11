@@ -60,11 +60,13 @@ export function assertPropertySupport(
     throw new Error('Property is explicitly unsupported: ' + PROPERTY_ID[id]);
   }
 }
+
 function booleanValue(value: PropertyValue): boolean {
   if (typeof value !== 'boolean')
     throw new Error('Expected a boolean property value');
   return value;
 }
+
 function integerValue(
   value: PropertyValue,
   allowed?: number[],

@@ -11,16 +11,19 @@ export interface LANConnectionOptions {
   requestTimeoutMs?: number;
   socketFactory?: () => Socket;
 }
+
 export class LANConnection {
   private socket: Socket | null = null;
   private connecting: Socket | null = null;
   private authenticated = false;
   private requestCount = 0;
   private queue: Promise<unknown> = Promise.resolve();
+
   constructor(
     private readonly device: Device,
     private readonly options: LANConnectionOptions = {},
   ) {}
+
   private serial<T>(action: () => Promise<T>): Promise<T> {
     const run = this.queue.then(action, action);
     this.queue = run.then(
@@ -29,6 +32,7 @@ export class LANConnection {
     );
     return run;
   }
+
   private async connect(): Promise<Socket> {
     if (this.socket && !this.socket.destroyed) return this.socket;
     return new Promise((resolve, reject) => {
@@ -39,6 +43,7 @@ export class LANConnection {
         () => fail(new Error('LAN connect timed out')),
         this.options.connectTimeoutMs ?? 30000,
       );
+
       const fail = (error: Error) => {
         if (!settled) {
           settled = true;
@@ -48,6 +53,7 @@ export class LANConnection {
           reject(error);
         }
       };
+
       // Keep an error listener for errors between requests as well.
       socket.on('error', error => {
         if (this.socket === socket) {
@@ -77,12 +83,14 @@ export class LANConnection {
       );
     });
   }
+
   private async request(message: Buffer): Promise<Buffer[]> {
     const socket = await this.connect();
     return new Promise((resolve, reject) => {
       const stream = new PacketStream();
       const packets: Buffer[] = [];
       let settled = false;
+
       const cleanup = () => {
         clearTimeout(timer);
         socket.removeListener('data', data);
@@ -90,6 +98,7 @@ export class LANConnection {
         socket.removeListener('end', closed);
         socket.removeListener('close', closed);
       };
+
       const fail = (error: Error) => {
         if (settled) return;
         settled = true;
@@ -97,8 +106,10 @@ export class LANConnection {
         this.close();
         reject(error);
       };
+
       const closed = () =>
         fail(new Error('LAN socket closed before a complete response'));
+
       const data = (chunk: Buffer) => {
         try {
           packets.push(...stream.push(chunk));
@@ -111,6 +122,7 @@ export class LANConnection {
           fail(error instanceof Error ? error : new Error(String(error)));
         }
       };
+
       const timer = setTimeout(
         () =>
           fail(new Error('LAN request timed out; command was not replayed')),
@@ -130,6 +142,7 @@ export class LANConnection {
       }
     });
   }
+
   private async handshake(
     context: LANSecurityContext,
   ): Promise<LANSecurityContext> {
@@ -155,11 +168,13 @@ export class LANConnection {
       throw error;
     }
   }
+
   public authenticate(
     context: LANSecurityContext,
   ): Promise<LANSecurityContext> {
     return this.serial(() => this.handshake(context));
   }
+
   public close(): void {
     const socket = this.socket;
     this.socket = null;
@@ -168,6 +183,7 @@ export class LANConnection {
     this.connecting?.destroy();
     this.connecting = null;
   }
+
   public executeCommand(
     request: Buffer,
     type: MIDEA_MESSAGE_TYPE = MIDEA_MESSAGE_TYPE.ENCRYPTED_REQUEST,

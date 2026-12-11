@@ -73,6 +73,7 @@ export class Driver {
       const devices = new Map<number, Device>();
       const client = udp.createSocket('udp4');
       let done = false;
+
       const finish = (error?: Error) => {
         if (done) return;
         done = true;
@@ -85,6 +86,7 @@ export class Driver {
         if (error) reject(error);
         else resolve([...devices.values()]);
       };
+
       const timer = setTimeout(() => finish(), 2000);
       client.on('error', finish);
       client.on('message', (msg, info) => {

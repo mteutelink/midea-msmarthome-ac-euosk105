@@ -15,6 +15,7 @@ export class GetCapabilitiesResponse extends DeviceCapabilities {
   public get hasMoreCapabilities(): boolean {
     return this._hasMoreCapabilities;
   }
+
   public set hasMoreCapabilities(value: boolean) {
     this._hasMoreCapabilities = value;
   }

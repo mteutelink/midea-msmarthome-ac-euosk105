@@ -10,6 +10,7 @@ import {LANCommand} from './LANCommand';
 
 export class SetStateCommand extends LANCommand {
   private readonly profile: DeviceState['protocolProfile'];
+
   constructor(
     device: Device,
     deviceState: DeviceState,

@@ -12,6 +12,7 @@ import {
 
 export class SetPropertiesCommand extends LANCommand {
   private readonly _propertyIDs: PROPERTY_ID[];
+
   constructor(
     device: Device,
     properties: ReadonlyMap<PROPERTY_ID, PropertyValue>,
@@ -24,6 +25,7 @@ export class SetPropertiesCommand extends LANCommand {
     );
     this._propertyIDs = Array.from(properties.keys());
   }
+
   public async execute(): Promise<GetPropertiesResponse> {
     const response = await super.execute();
     // Inspect the acknowledgement, and never claim success for a rejected write.

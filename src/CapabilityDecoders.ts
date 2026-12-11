@@ -12,9 +12,11 @@ export function decodeExtendedCapability(
 ): void {
   if (!data.length) return;
   const value = data[0];
+
   const set = (name: BooleanCapability, allowed: number[]) => {
     caps[name] = allowed.includes(value);
   };
+
   switch (id) {
     case 0x0009:
       set('swingVerticalAngle', [1]);

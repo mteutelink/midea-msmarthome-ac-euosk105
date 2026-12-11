@@ -1,10 +1,13 @@
 /** Frame complete TCP packets without decrypting them. Supports LAN v2 and v3. */
 export class PacketStream {
   private pending = Buffer.alloc(0);
+
   constructor(private readonly maxBufferSize = 131086) {}
+
   public get pendingBytes(): number {
     return this.pending.length;
   }
+
   public push(chunk: Buffer): Buffer[] {
     this.pending = Buffer.concat([this.pending, chunk]);
     if (this.pending.length > this.maxBufferSize)

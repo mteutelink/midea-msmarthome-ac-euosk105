@@ -38,6 +38,7 @@ const PROPERTIES: Array<[string, PROPERTY_ID]> = [
   ['iEco', PROPERTY_ID.IECO],
   ['sound', PROPERTY_ID.SOUND],
 ];
+
 export class GetAllStatesCommand {
   constructor(
     private readonly device: Device,
@@ -48,8 +49,10 @@ export class GetAllStatesCommand {
   public async execute(): Promise<AllStatesSnapshot> {
     const values: AllStatesSnapshot['values'] = {};
     const errors: Record<string, string> = {};
+
     const message = (error: unknown) =>
       error instanceof Error ? error.message : String(error);
+
     try {
       Object.assign(
         values,
@@ -73,6 +76,7 @@ export class GetAllStatesCommand {
       }
     }
     const caps = this.capabilities;
+
     const mayRead = (names: string[]) => {
       const support = names.map(
         name => caps?.getSupport(name as any) ?? 'unknown',
@@ -82,6 +86,7 @@ export class GetAllStatesCommand {
         (Boolean(this.options.probeUnknown) && support.includes('unknown'))
       );
     };
+
     for (const [name, id] of PROPERTIES) {
       values[name] = null; // Not obtained, never pretend an unread value is false.
       if (!mayRead(PROPERTY_FEATURES[id]!)) continue;

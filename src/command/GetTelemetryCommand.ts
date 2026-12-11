@@ -13,25 +13,28 @@ function telemetryCrc(body: Buffer): number {
   let crc = 0;
   for (const byte of body) {
     crc ^= byte;
-    for (let bit = 0; bit < 8; bit++)
-      crc = (crc >>> 1) ^ ((crc & 1) ? 0x8c : 0);
+    for (let bit = 0; bit < 8; bit++) crc = (crc >>> 1) ^ (crc & 1 ? 0x8c : 0);
   }
   return crc;
 }
 
 function validGroup5Frame(frame: Buffer): boolean {
   const p = frame.subarray(10, -2);
-  return frame.length === 33 &&
-    frame[0] === 0xaa && frame[1] + 1 === frame.length &&
+  return (
+    frame.length === 33 &&
+    frame[0] === 0xaa &&
+    frame[1] + 1 === frame.length &&
     frame[2] === 0xac &&
     p.subarray(0, 4).equals(Buffer.from([0xc1, 0x21, 1, 0x45])) &&
     telemetryCrc(p) === frame[frame.length - 2] &&
-    (frame.subarray(1).reduce((sum, byte) => sum + byte, 0) & 255) === 0;
+    (frame.subarray(1).reduce((sum, byte) => sum + byte, 0) & 255) === 0
+  );
 }
 
 /** Optional read-only C1 diagnostics. Availability is model-specific; B5 does not advertise all groups. */
 export class GetTelemetryResponse {
   public readonly values: Record<string, number | boolean | null> = {};
+
   constructor(
     frame: Buffer,
     public readonly group: TelemetryGroup,
@@ -56,6 +59,7 @@ export class GetTelemetryResponse {
       case 0: {
         const hours = (i: number) =>
           p.readUInt16BE(i) * 24 + p[i + 2] + p[i + 3] / 60 + p[i + 4] / 3600;
+
         v.poweredHours = hours(4);
         v.totalOperatingHours = hours(9);
         v.currentOperatingHours = hours(14);
@@ -91,7 +95,8 @@ export class GetTelemetryResponse {
           v.defrostPhase = p[10] <= 3 ? p[10] : null;
           v.compressorCurrentRuntime = p[13] * 64;
           const hours = p.readUInt16LE(14);
-          v.compressorCumulativeHours = hours === 0 || hours === 65535 ? null : hours;
+          v.compressorCumulativeHours =
+            hours === 0 || hours === 65535 ? null : hours;
         } else {
           // Legacy behavior for models not opted into the Q11 layout.
           v.outdoorFanSpeed = p[8] * 8;
@@ -107,6 +112,7 @@ export class GetTelemetryResponse {
     }
   }
 }
+
 export class GetTelemetryCommand extends LANCommand {
   constructor(
     device: Device,
@@ -121,6 +127,7 @@ export class GetTelemetryCommand extends LANCommand {
       FRAME_TYPE.REQUEST,
     );
   }
+
   public async execute(): Promise<GetTelemetryResponse> {
     const frames: Buffer[] = await super.execute();
     const frame = frames.find(

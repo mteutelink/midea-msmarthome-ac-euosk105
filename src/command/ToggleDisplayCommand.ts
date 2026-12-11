@@ -22,6 +22,7 @@ export class ToggleDisplayCommand extends LANCommand {
       FRAME_TYPE.REQUEST,
     );
   }
+
   public async execute(): Promise<GetStateResponse> {
     await super.execute();
     return new GetStateCommand(this._device).execute();

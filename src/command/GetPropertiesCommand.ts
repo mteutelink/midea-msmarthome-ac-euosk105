@@ -23,6 +23,7 @@ export class GetPropertiesCommand extends LANCommand {
       Buffer.concat([Buffer.from([0xb1, propertyIDs.length]), buffer]),
     );
   }
+
   public async execute(): Promise<GetPropertiesResponse> {
     const response = await super.execute();
     return new GetPropertiesResponse(response[0]);

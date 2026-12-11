@@ -12,6 +12,7 @@ export class HomeGroup {
   public get id(): string {
     return this._id;
   }
+
   public set id(value: string) {
     this._id = value;
   }
@@ -19,6 +20,7 @@ export class HomeGroup {
   public get name(): string {
     return this._name;
   }
+
   public set name(value: string) {
     this._name = value;
   }
@@ -26,6 +28,7 @@ export class HomeGroup {
   public get createUser(): string {
     return this._createUser;
   }
+
   public set createUser(value: string) {
     this._createUser = value;
   }
@@ -33,6 +36,7 @@ export class HomeGroup {
   public get cityCode(): string {
     return this._cityCode;
   }
+
   public set cityCode(value: string) {
     this._cityCode = value;
   }
@@ -40,6 +44,7 @@ export class HomeGroup {
   public get roleTag(): number {
     return this._roleTag;
   }
+
   public set roleTag(value: number) {
     this._roleTag = value;
   }
@@ -47,6 +52,7 @@ export class HomeGroup {
   public get createTime(): Date {
     return this._createTime;
   }
+
   public set createTime(value: Date) {
     this._createTime = value;
   }
@@ -54,6 +60,7 @@ export class HomeGroup {
   public get roomCount(): number {
     return this._roomCount;
   }
+
   public set roomCount(value: number) {
     this._roomCount = value;
   }

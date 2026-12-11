@@ -38,6 +38,7 @@ export class Appliance {
   public get id(): string {
     return this._id;
   }
+
   public set id(value: string) {
     this._id = value;
   }
@@ -45,6 +46,7 @@ export class Appliance {
   public get userId(): string {
     return this._userId;
   }
+
   public set userId(value: string) {
     this._userId = value;
   }
@@ -52,6 +54,7 @@ export class Appliance {
   public get wifiVersion(): string {
     return this._wifiVersion;
   }
+
   public set wifiVersion(value: string) {
     this._wifiVersion = value;
   }
@@ -59,6 +62,7 @@ export class Appliance {
   public get serialNumber(): string {
     return this._serialNumber;
   }
+
   public set serialNumber(value: string) {
     this._serialNumber = value;
   }
@@ -66,6 +70,7 @@ export class Appliance {
   public get onlineStatus(): number {
     return this._onlineStatus;
   }
+
   public set onlineStatus(value: number) {
     this._onlineStatus = value;
   }
@@ -73,6 +78,7 @@ export class Appliance {
   public get type(): MIDEA_APPLIANCE_TYPE {
     return this._type;
   }
+
   public set type(value: MIDEA_APPLIANCE_TYPE) {
     this._type = value;
   }
@@ -80,6 +86,7 @@ export class Appliance {
   public get modelNumber(): string {
     return this._modelNumber;
   }
+
   public set modelNumber(value: string) {
     this._modelNumber = value;
   }
@@ -87,6 +94,7 @@ export class Appliance {
   public get name(): string {
     return this._name;
   }
+
   public set name(value: string) {
     this._name = value;
   }
@@ -94,6 +102,7 @@ export class Appliance {
   public get des(): string {
     return this._des;
   }
+
   public set des(value: string) {
     this._des = value;
   }
@@ -101,6 +110,7 @@ export class Appliance {
   public get activeStatus(): number {
     return this._activeStatus;
   }
+
   public set activeStatus(value: number) {
     this._activeStatus = value;
   }
@@ -108,6 +118,7 @@ export class Appliance {
   public get userType(): any {
     return this._userType;
   }
+
   public set userType(value: any) {
     this._userType = value;
   }
@@ -115,6 +126,7 @@ export class Appliance {
   public get homeGroupId(): string {
     return this._homeGroupId;
   }
+
   public set homeGroupId(value: string) {
     this._homeGroupId = value;
   }
@@ -122,6 +134,7 @@ export class Appliance {
   public get roomId(): string {
     return this._roomId;
   }
+
   public set roomId(value: string) {
     this._roomId = value;
   }
@@ -129,6 +142,7 @@ export class Appliance {
   public get tsn(): any {
     return this._tsn;
   }
+
   public set tsn(value: any) {
     this._tsn = value;
   }
@@ -136,6 +150,7 @@ export class Appliance {
   public get mac(): any {
     return this._mac;
   }
+
   public set mac(value: any) {
     this._mac = value;
   }
@@ -143,6 +158,7 @@ export class Appliance {
   public get registerTime(): Date {
     return this._registerTime;
   }
+
   public set registerTime(value: Date) {
     this._registerTime = value;
   }
@@ -150,6 +166,7 @@ export class Appliance {
   public get uid(): string {
     return this._uid;
   }
+
   public set uid(value: string) {
     this._uid = value;
   }
@@ -157,6 +174,7 @@ export class Appliance {
   public get existTemplate(): boolean {
     return this._existTemplate;
   }
+
   public set existTemplate(value: boolean) {
     this._existTemplate = value;
   }
@@ -164,6 +182,7 @@ export class Appliance {
   public get templateOfTSL(): any {
     return this._templateOfTSL;
   }
+
   public set templateOfTSL(value: any) {
     this._templateOfTSL = value;
   }
@@ -171,6 +190,7 @@ export class Appliance {
   public get bleMac(): any {
     return this._bleMac;
   }
+
   public set bleMac(value: any) {
     this._bleMac = value;
   }
@@ -178,6 +198,7 @@ export class Appliance {
   public get connectType(): string {
     return this._connectType;
   }
+
   public set connectType(value: string) {
     this._connectType = value;
   }
@@ -185,6 +206,7 @@ export class Appliance {
   public get sort(): number {
     return this._sort;
   }
+
   public set sort(value: number) {
     this._sort = value;
   }
@@ -192,6 +214,7 @@ export class Appliance {
   public get smartProductId(): number {
     return this._smartProductId;
   }
+
   public set smartProductId(value: number) {
     this._smartProductId = value;
   }
@@ -199,6 +222,7 @@ export class Appliance {
   public get btMac(): string {
     return this._btMac;
   }
+
   public set btMac(value: string) {
     this._btMac = value;
   }
@@ -206,6 +230,7 @@ export class Appliance {
   public get btToken(): any {
     return this._btToken;
   }
+
   public set btToken(value: any) {
     this._btToken = value;
   }
@@ -213,6 +238,7 @@ export class Appliance {
   public get compose(): boolean {
     return this._compose;
   }
+
   public set compose(value: boolean) {
     this._compose = value;
   }
@@ -220,6 +246,7 @@ export class Appliance {
   public get singleAppliances(): any {
     return this._singleAppliances;
   }
+
   public set singleAppliances(value: any) {
     this._singleAppliances = value;
   }
@@ -227,6 +254,7 @@ export class Appliance {
   public get singleCompose(): boolean {
     return this._singleCompose;
   }
+
   public set singleCompose(value: boolean) {
     this._singleCompose = value;
   }
@@ -234,6 +262,7 @@ export class Appliance {
   public get sn8(): string {
     return this._sn8;
   }
+
   public set sn8(value: string) {
     this._sn8 = value;
   }
@@ -241,6 +270,7 @@ export class Appliance {
   public get supportWidget(): boolean {
     return this._supportWidget;
   }
+
   public set supportWidget(value: boolean) {
     this._supportWidget = value;
   }
@@ -248,6 +278,7 @@ export class Appliance {
   public get belong(): number {
     return this._belong;
   }
+
   public set belong(value: number) {
     this._belong = value;
   }

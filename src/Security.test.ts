@@ -169,6 +169,7 @@ describe('Security', () => {
 
       Security.decode8370(securityContext, Buffer.from(input, 'hex'));
     };
+
     expect(t).toThrow('not an 8370 message');
   });
   it('decode8370 should throw error with message "Sign does not match"', () => {
@@ -185,6 +186,7 @@ describe('Security', () => {
 
       Security.decode8370(securityContext, Buffer.from(input, 'hex'));
     };
+
     expect(t).toThrow('sign does not match');
   });
 });

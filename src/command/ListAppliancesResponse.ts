@@ -4,6 +4,7 @@ import {Appliance} from '../Appliance';
 
 export class ListAppliancesResponse {
   private _appliances: Appliance[] = [];
+
   public get appliances(): Appliance[] {
     return this._appliances;
   }

@@ -4,11 +4,13 @@ const {EventEmitter} = require('node:events');
 const crypto = require('node:crypto');
 const lib = require('../dist');
 lib._LOGGER.silent = true;
+
 function context() {
   const c = new lib.LANSecurityContext('11'.repeat(32), '22'.repeat(32));
   c.accessToken = '33'.repeat(32);
   return c;
 }
+
 function rawFrame() {
   const f = Buffer.alloc(20);
   f[0] = 0xaa;
@@ -19,6 +21,7 @@ function rawFrame() {
   f[19] = -f.subarray(1, 19).reduce((a, b) => a + b, 0) & 255;
   return f;
 }
+
 function packet(frame = rawFrame()) {
   const h = Buffer.alloc(40);
   h[0] = h[1] = 0x5a;
@@ -27,6 +30,7 @@ function packet(frame = rawFrame()) {
   const data = Buffer.concat([h, c]);
   return Buffer.concat([data, lib.Security.encode32(data)]);
 }
+
 class FakeSocket extends EventEmitter {
   constructor(reply) {
     super();
@@ -34,16 +38,19 @@ class FakeSocket extends EventEmitter {
     this.destroyed = false;
     this.writes = [];
   }
+
   connect(port, host, cb) {
     queueMicrotask(cb);
     return this;
   }
+
   write(data, cb) {
     this.writes.push(data);
     this.reply?.(this, data);
     cb?.();
     return true;
   }
+
   destroy() {
     if (!this.destroyed) {
       this.destroyed = true;
@@ -52,6 +59,7 @@ class FakeSocket extends EventEmitter {
     return this;
   }
 }
+
 function connection(socket, version = 2) {
   const c = new lib.DeviceContext();
   c.version = version;
@@ -64,6 +72,7 @@ function connection(socket, version = 2) {
     connectTimeoutMs: 20,
   });
 }
+
 test('all payload alignments have valid 8370 lengths and round-trip', () => {
   for (let n = 0; n < 65; n++) {
     const p = Buffer.alloc(n, 0x42);
