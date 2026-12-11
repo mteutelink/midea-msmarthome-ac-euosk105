@@ -5,7 +5,9 @@ import {ModelProfile, requireBBWrite} from '../ModelProfile';
 export type BBGroup = 0x10 | 0x11 | 0x30;
 export type BBState = Record<string, number | boolean>;
 const modes = [0, 3, 1, 2, 4, 5];
+
 const has = (byte: number, mask: number) => (byte & mask) !== 0;
+
 /** The AA subprotocol body has its own length, CRC and checksum; no serial byte. */
 export function bbRequest(
   group: number,
@@ -21,6 +23,7 @@ export function bbRequest(
     data,
   ]);
 }
+
 export function decodeBBResponse(body: Buffer, expected: BBGroup): BBState {
   if (!Buffer.isBuffer(body) || body.length < 8 || body[0] !== 0xbb)
     throw new Error('Invalid BB response');
@@ -77,6 +80,7 @@ export function decodeBBResponse(body: Buffer, expected: BBGroup): BBState {
   }
   return r;
 }
+
 export class BBQueryCommand extends LANCommand {
   constructor(
     device: Device,
@@ -85,6 +89,7 @@ export class BBQueryCommand extends LANCommand {
   ) {
     super(device, bbRequest(group), FRAME_TYPE.REQUEST, 'subprotocol', version);
   }
+
   async execute(): Promise<BBState> {
     const frames: Buffer[] = await super.execute();
     const frame = frames.find(
@@ -94,6 +99,7 @@ export class BBQueryCommand extends LANCommand {
     return decodeBBResponse(frame.subarray(10, -3), this.group);
   }
 }
+
 /** Experimental full-state SET; requires a fresh complete basic read. No defaults for unknown fields. */
 export function encodeBBSet(state: BBState): Buffer {
   const required = [
@@ -151,6 +157,7 @@ export function encodeBBSet(state: BBState): Buffer {
   b[36] = 8;
   return b;
 }
+
 export function encodeBBFreshAir(
   on: boolean,
   speed: number,
@@ -175,6 +182,7 @@ export function encodeBBFreshAir(
   b[95] = -b.subarray(12, 95).reduce((a, v) => a + v, 0) & 255;
   return b;
 }
+
 class BBWrite extends LANCommand {
   constructor(
     device: Device,
@@ -192,6 +200,7 @@ class BBWrite extends LANCommand {
     );
   }
 }
+
 export async function setBBState(
   device: Device,
   profile: ModelProfile,
@@ -233,6 +242,7 @@ export async function setBBState(
     throw new Error('BB state readback did not confirm change');
   return actual;
 }
+
 export async function setBBFreshAir(
   device: Device,
   profile: ModelProfile,
@@ -268,6 +278,7 @@ export async function setBBFreshAir(
     throw new Error('BB fresh-air readback failed');
   return actual;
 }
+
 /** Service request only: no reliable universal readback; acknowledgement does not prove reset. */
 export async function requestBBFilterReset(
   device: Device,

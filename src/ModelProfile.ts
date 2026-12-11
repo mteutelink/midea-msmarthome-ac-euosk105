@@ -13,6 +13,7 @@ export interface ModelProfile {
   allowExperimentalWrites?: boolean;
   use7eTemperatures?: boolean;
 }
+
 export function resolveModelProfile(
   input: Partial<ModelProfile> = {},
 ): ModelProfile {
@@ -43,6 +44,7 @@ export function resolveModelProfile(
     source: input.source ?? 'default',
   };
 }
+
 export function requireBBWrite(profile: ModelProfile): void {
   if (
     profile.family !== 'bb' ||

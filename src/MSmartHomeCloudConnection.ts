@@ -32,6 +32,7 @@ class CloudAccessToken {
   public get token(): string {
     return this._token;
   }
+
   public set token(value: string) {
     this._token = value;
   }
@@ -40,6 +41,7 @@ class CloudAccessToken {
   public get createDate(): Date {
     return this._createDate;
   }
+
   public set createDate(value: Date) {
     this._createDate = value;
   }
@@ -48,6 +50,7 @@ class CloudAccessToken {
   public get expiredDate(): Date {
     return this._expiredDate;
   }
+
   public set expiredDate(value: Date) {
     this._expiredDate = value;
   }

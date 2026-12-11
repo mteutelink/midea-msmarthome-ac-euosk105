@@ -3,7 +3,8 @@ name: Google-style formatting
 on:
   push:
     branches:
-      - 'feature/model-protocol-profiles'
+      - feature/model-protocol-profiles
+      - feature/1.1.12
       - develop
       - master
       - main
@@ -14,9 +15,24 @@ permissions:
   contents: read
 
 jobs:
-  format-baseline:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/feature/model-protocol-profiles' && github.event.head_commit.message == 'Configure Google-style formatting and apply baseline'
-    runs-on: ubuntu-latest
+  check-format:
+    if: >-
+      github.event_name != 'push' || github.ref != 'refs/heads/feature/1.1.12' || github.event.head_commit.message != 'style: enforce declaration spacing and format library'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+      - run: npm run format:check
+
+  format-release:
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/heads/feature/1.1.12' && github.event.head_commit.message == 'style: enforce declaration spacing and format library'
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
@@ -26,29 +42,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: npm install
       - run: npm run format
       - run: npm run format:check
-      - run: npm install
       - run: npm run test:all
       - run: npm pack --dry-run
-      - name: Commit only source-formatting changes
+      - name: Commit verified formatting changes
         run: |
-          git add -u -- src tests jest.config.ts
+          git add -u -- src tests scripts jest.config.ts
           if git diff --cached --quiet; then exit 0; fi
           git diff --cached --check
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "style: format source code using Google-style Prettier"
-          git push origin HEAD:refs/heads/feature/model-protocol-profiles
-
-  check-format:
-    if: github.event_name != 'push' || github.ref != 'refs/heads/feature/model-protocol-profiles' || github.event.head_commit.message != 'Configure Google-style formatting and apply baseline'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: npm run format:check
+          git commit -m "style: format library and separate function declarations"
+          git push origin HEAD:feature/1.1.12

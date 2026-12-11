@@ -8,11 +8,13 @@ const originalCross = require.cache[cross].exports;
 require.cache[cross].exports = async () => reply;
 const lib = require('../dist');
 lib._LOGGER.silent = true;
+
 function device() {
   const c = new lib.DeviceContext();
   c.id = 123;
   return new lib.Device(c);
 }
+
 const {
   MSmartHomeCloudConnection,
 } = require('../dist/MSmartHomeCloudConnection');
@@ -60,6 +62,7 @@ test('cloud empty sessions, missing metadata and missing token pairs are explici
     await assert.rejects(c._getTokenAndKey('token', 'id'), /not found/);
   }
 });
+
 function discovery(v3) {
   const p = Buffer.alloc(100);
   p.writeUInt32LE(6444, 4);
@@ -82,6 +85,7 @@ function discovery(v3) {
       ])
     : raw;
 }
+
 test('discovery accepts v2/v3, pads MAC octets and rejects false header matches/truncation', () => {
   for (const v3 of [false, true]) {
     const c = lib.Driver.parseDiscoveryResponse(discovery(v3), '192.0.2.1');

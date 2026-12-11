@@ -6,6 +6,7 @@ const {
   createSetPropertiesPayload,
 } = require('../dist/command/PropertyCodec');
 lib._LOGGER.silent = true;
+
 function frame(payload) {
   return Buffer.concat([
     Buffer.alloc(10),
@@ -13,6 +14,7 @@ function frame(payload) {
     Buffer.alloc(2),
   ]);
 }
+
 function basic() {
   const p = Buffer.alloc(22);
   p[0] = 0xc0;
@@ -29,18 +31,22 @@ function basic() {
   p[15] = 5;
   return frame(p);
 }
+
 function property(id, bytes, result = 0) {
   return frame([0xb1, 1, id & 255, id >> 8, result, bytes.length, ...bytes]);
 }
+
 function device() {
   const c = new lib.DeviceContext();
   c.id = 123;
   return new lib.Device(c);
 }
+
 function payload(command) {
   const encrypted = command._request.subarray(40, command._request.length - 16);
   return lib.Security.aesDecrypt(encrypted).subarray(10, -3);
 }
+
 test('basic state preserves unknown readings and decodes optional state bits', () => {
   const state = new lib.GetStateResponse(basic());
   const values = state.toStateSnapshot();

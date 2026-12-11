@@ -1,8 +1,10 @@
 // Protocol field descriptions: midea-local AC message.py, frozen audit ref 6fcfdaa.
 export type AlternateSnapshot = Record<string, number | boolean>;
+
 function bit(value: number, mask: number): boolean {
   return (value & mask) !== 0;
 }
+
 function temp(raw: number, decimal: number): number | undefined {
   if (raw === 255 || decimal > 9) return undefined;
   const base = (raw - 50) / 2;
@@ -10,6 +12,7 @@ function temp(raw: number, decimal: number): number | undefined {
     ? base
     : Math.trunc(base) + ((base < 0 ? -1 : 1) * decimal) / 10;
 }
+
 /** Decodes notifications separately; never substitutes them for an expected C0 reply. */
 export function decodeAlternateState(body: Buffer): AlternateSnapshot {
   if (!Buffer.isBuffer(body) || body.length < 1)
@@ -57,6 +60,7 @@ export function decodeAlternateState(body: Buffer): AlternateSnapshot {
   }
   throw new Error('Unknown alternate state family');
 }
+
 export function decode7eTemperatures(
   data: Buffer,
   model: string,

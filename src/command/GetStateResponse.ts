@@ -37,6 +37,7 @@ export class GetStateResponse extends DeviceState {
     this.targetTemperature =
       (alternate ? alternate + 12 : (data[2] & 15) + MIN_TARGET_TEMPERATURE) +
       (data[2] & 0x10 ? 0.5 : 0);
+
     const temperature = (raw: number, decimal: number): number | undefined => {
       if (raw === 0xff) return undefined;
       const base = (raw - 50) / 2;
@@ -48,6 +49,7 @@ export class GetStateResponse extends DeviceState {
         (decimal >= 5 ? (base >= 0 ? 0.5 : -0.5) : base - Math.trunc(base))
       );
     };
+
     const indoor = temperature(data[11], data[15] & 15);
     const outdoor = temperature(data[12], data[15] >> 4);
     if (indoor !== undefined) this.indoorTemperature = indoor;

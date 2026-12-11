@@ -90,6 +90,7 @@ export class DeviceContext {
   public get version(): number {
     return this._version;
   }
+
   public set version(value: number) {
     this._version = value;
   }
@@ -98,6 +99,7 @@ export class DeviceContext {
   public get applianceType(): MIDEA_APPLIANCE_TYPE {
     return this._applianceType;
   }
+
   public set applianceType(value: MIDEA_APPLIANCE_TYPE) {
     this._applianceType = value;
   }

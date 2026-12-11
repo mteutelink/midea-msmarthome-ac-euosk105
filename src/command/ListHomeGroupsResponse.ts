@@ -4,6 +4,7 @@ import {HomeGroup} from '../HomeGroup';
 
 export class ListHomeGroupsResponse {
   private _homeGroups: HomeGroup[] = [];
+
   public get homeGroups(): HomeGroup[] {
     return this._homeGroups;
   }

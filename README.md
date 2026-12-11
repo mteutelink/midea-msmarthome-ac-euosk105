@@ -37,3 +37,11 @@ Under the hood a user will be logged in into the MSmartHome Cloud and then local
 		console.log(JSON.stringify(state));
 	})
 ```
+
+## Experimental telemetry discovery
+
+With an authenticated device, explicitly call `discoverTelemetry(device, [6])` to probe one C1 group. The default groups are the existing decoded diagnostic groups. Unknown groups 6, 8, 9, 10, 12–15 may be tried individually; their support and semantics are not established. Group 4 can also be requested for raw energy analysis. Results contain timestamp, requested group, status and raw appliance payloads (not credentials or LAN envelopes). `returned` means a matching frame was received, not that any particular sensor is supported. Requests use the existing serialized LAN command path, stop on transport errors and do not retry. No automatic scanning or device setting changes are introduced. A5/A6 notifications are captured only if returned with a query; passive listening between requests is not implemented. Run during a maintenance/test session, not as regular polling. Compare captures with independently observed device state before decoding unknown fields.
+
+### Experimental Q11 group 5 interpretation
+
+Pass `{experimentalGroup5: true}` as the third argument to `GetTelemetryCommand(device, 5, options)` or `GetTelemetryResponse(frame, 5, options)` to opt in to the layout documented in [Midea LAN AC decoder](https://github.com/wuwentao/midea-lan/blob/main/midealan/devices/ac/message.py). The extended fields require the exact 21-byte payload, header, CRC and outer checksum. Candidate fields: `targetOutdoorFanSpeed` (rpm), `defrostPhase` (0–3, otherwise null), `compressorCurrentRuntime` (seconds, modulo 256 steps of 64 seconds), and `compressorCumulativeHours` (hours; 0 and 65535 treated as unverified). Group 3 remains the source of actual outdoor fan speed in this profile. Legacy group 5 behavior is unchanged by default. AA70 captures match the layout structurally; field meanings remain experimental on that model. Do not treat the modulo runtime as a monotonic counter.
